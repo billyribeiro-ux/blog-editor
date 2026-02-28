@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Editor — Explosive Swings Demo</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f0f10;
+    }
+    blog-editor {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <blog-editor theme="dark" autosave="5000" placeholder="Start writing your next trading post..."></blog-editor>
+
+  <script type="module">
+    import '../src/index.ts';
+
+    const editor = document.querySelector('blog-editor');
+
+    editor.addEventListener('blog-editor:ready', () => {
+      console.log('[BlogEditor] Ready');
+    });
+
+    editor.addEventListener('blog-editor:change', (e) => {
+      console.log('[BlogEditor] Change:', {
+        wordCount: e.detail.wordCount,
+        charCount: e.detail.charCount,
+      });
+    });
+
+    editor.addEventListener('blog-editor:save', (e) => {
+      console.log('[BlogEditor] Save:', e.detail.document);
+    });
+
+    editor.addEventListener('blog-editor:save-success', (e) => {
+      console.log('[BlogEditor] Save success:', e.detail.document.id);
+    });
+
+    editor.addEventListener('blog-editor:save-error', (e) => {
+      console.error('[BlogEditor] Save error:', e.detail.error);
+    });
+
+    editor.addEventListener('blog-editor:image-upload', (e) => {
+      console.log('[BlogEditor] Image upload:', e.detail.file.name);
+    });
+
+    editor.addEventListener('blog-editor:theme-change', (e) => {
+      console.log('[BlogEditor] Theme:', e.detail.theme);
+      document.body.style.background = e.detail.theme === 'dark' ? '#0f0f10' : '#ffffff';
+    });
+  </script>
+</body>
+</html>

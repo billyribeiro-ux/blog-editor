@@ -1,0 +1,37 @@
+{
+  "name": "@explosive-swings/blog-editor",
+  "version": "1.0.0",
+  "description": "Framework-agnostic blog editor Web Component for Explosive Swings / Revolution Trading Pros",
+  "type": "module",
+  "main": "dist/blog-editor.umd.js",
+  "module": "dist/blog-editor.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/blog-editor.js",
+      "require": "./dist/blog-editor.umd.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && tsc --emitDeclarationOnly",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "typescript": "^5.7.0"
+  },
+  "keywords": [
+    "blog-editor",
+    "web-component",
+    "contenteditable",
+    "rich-text-editor",
+    "framework-agnostic"
+  ],
+  "author": "Explosive Swings / Revolution Trading Pros",
+  "license": "MIT"
+}
